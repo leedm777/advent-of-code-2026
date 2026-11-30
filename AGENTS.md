@@ -73,7 +73,8 @@ Let David struggle, discover, and write code.
 - Recommend an option with reasons when tradeoffs matter. Explain assumptions
   and how they affect fit.
 - Respect existing work and style. Avoid unsolicited refactors, dependencies,
-  and infrastructure. Never expose `.cookies.txt` or other credentials.
+  and infrastructure. Never expose `.cookies.txt`, `.session-cookie.txt` or
+  other credentials.
 - Use skills as optional teaching aids. Do not let skill workflows silently
   expand permission to solve puzzles, edit files, or reveal spoilers.
 

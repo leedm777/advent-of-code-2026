@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import {
   part1,
   part2,
@@ -7,12 +7,17 @@ import {
   keypadMoveAll,
   isMove,
 } from "./day1602.ts";
-import { readInput } from "./aoc.ts";
+import { fetchInput } from "./aoc.ts";
 
-const puzzleInput = readInput("./inputs/day1602.txt");
 const exampleInput: string[] = ["ULL", "RRDDD", "LURDL", "UUUUD"];
 
 describe("day1602", () => {
+  let puzzleInput: string[] = [];
+
+  beforeAll(async () => {
+    puzzleInput = await fetchInput(2016, 2);
+  });
+
   describe("part 1", () => {
     it("should work with the sample", () => {
       const actual = part1(exampleInput);

@@ -2,11 +2,65 @@ import fs from "fs";
 import _ from "lodash";
 import assert from "node:assert";
 
-export function readInput(filename: string) {
-  return _.chain(fs.readFileSync(filename, "utf-8"))
+export interface ErrorWithCode {
+  code: string;
+}
+
+export function isErrorWithCode(error: unknown): error is ErrorWithCode {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    typeof (error as Record<string, unknown>).code === "string"
+  );
+}
+
+export async function readInput(filename: string) {
+  return _.chain(await fs.promises.readFile(filename, "utf-8"))
     .trimEnd()
     .split("\n")
     .value();
+}
+
+export async function fetchInput(year: number, day: number) {
+  // yes, I am making a y2100 problem here
+  year = year % 2000;
+  assert(year >= 15 && year <= 99, "Invalid year");
+  assert(day >= 1 && day <= 25, "Invalid day");
+
+  const filename = `./inputs/day${year}${_.padStart(day.toString(), 2, "0")}.txt`;
+
+  try {
+    return await readInput(filename);
+  } catch (e) {
+    if (isErrorWithCode(e) && e.code === "ENOENT") {
+      const sessionCookie = _.trim(
+        await fs.promises.readFile(".session-cookie.txt", "utf-8"),
+      );
+
+      const url = `https://adventofcode.com/20${year}/day/${day}/input`;
+      const res = await fetch(url, {
+        headers: {
+          Cookie: `session=${sessionCookie}`,
+        },
+      });
+
+      if (!res.ok) {
+        // fetch error is unrelated to the file not found error, so do not link
+        // it as a cause
+        // eslint-disable-next-line preserve-caught-error
+        throw new Error(
+          `Failed to fetch ${url}: ${res.status} ${res.statusText}`,
+        );
+      }
+
+      const txt = await res.text();
+      await fs.promises.writeFile(filename, txt, "utf-8");
+
+      return fetchInput(year, day);
+    }
+    throw e;
+  }
 }
 
 export function mod(a: number, n: number) {

@@ -1,16 +1,8 @@
 import _ from "lodash";
-import { readInput } from "./aoc.ts";
+import { fetchInput, isErrorWithCode } from "./aoc.ts";
 import { Command } from "commander";
 
 const program = new Command();
-
-type HasCode = { code: string };
-
-// TODO: probaby a way without disabling the linter rule
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function hasCode(err: any): err is HasCode {
-  return _.isString(err.code);
-}
 
 function parseNumberList(str: string): number[] {
   return _(str)
@@ -43,8 +35,8 @@ async function main(argv: string[]) {
     for (const day of days) {
       try {
         const dayStr = `${year * 100 + day}`;
-        const puzzleInput = readInput(`./inputs/day${dayStr}.txt`);
         const solver = await import(`./day${dayStr}.ts`);
+        const puzzleInput = await fetchInput(year, day);
 
         console.log(`Day ${day}:`);
 
@@ -62,8 +54,8 @@ async function main(argv: string[]) {
           `  part2: ${JSON.stringify(soln2, null, 2)} (${millis2} ms)`,
         );
       } catch (err: unknown) {
-        // ENOENT means the input file is missing; skip
-        if (hasCode(err) && err.code === "ENOENT") {
+        // ERR_MODULE_NOT_FOUND means the solver is missing; skip
+        if (isErrorWithCode(err) && err.code === "ERR_MODULE_NOT_FOUND") {
           continue;
         }
         throw err;

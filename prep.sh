@@ -2,11 +2,16 @@
 
 #
 # Prep for today's challenge. You'll need to grab the session cookie from the
-# browser and put it into .cookies.txt for authentication.
+# browser and put the cookie value into .session-cookie.txt for authentication.
 #
 
 # Puzzles are released at midnight Eastern time
 export TZ=America/New_York
+
+if ! test -e .session-cookie.txt; then
+  echo "$0: missing .session-cookie.txt for authentication" >&2
+  exit 1
+fi
 
 day=${1:-$(date +%d)}
 year=${2:-$(date +%Y)}
@@ -19,13 +24,14 @@ year_day=$(( (year-2000) * 100 + day ))
 problem=./inputs/day${year_day}.html
 input=./inputs/day${year_day}.txt
 url=https://adventofcode.com/${year}/day/$((10#${day}))
+session_cookie=$(cat .session-cookie.txt)
 
 # always fetch the puzzle text, since it updates for part 2
 mkdir -p ./inputs/
 curl \
   --output "${problem}" \
   --fail \
-  --cookie .cookies.txt \
+  -H "Cookie: session=${session_cookie}" \
   "${url}"
 
 if test $? -ne 0; then
@@ -37,7 +43,7 @@ if ! test -e "${input}"; then
   curl \
     --output "${input}" \
     --fail \
-    --cookie .cookies.txt \
+    -H "Cookie: session=${session_cookie}" \
     "${url}"/input
 
   if test $? -ne 0; then
@@ -68,15 +74,20 @@ export function part2(input: string[]) {
 EOF
 
 cat <<EOF > "src/day${year_day}.spec.ts"
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { part1, part2 } from "./day${year_day}.ts";
-import { readInput } from "./aoc.ts";
+import { fetchInput } from "./aoc.ts";
 
-const puzzleInput = readInput("./inputs/day${year_day}.txt");
 const exampleInput = [
 ];
 
 describe("day${year_day}", () => {
+  let puzzleInput: string[] = [];
+
+  beforeAll(async () => {
+    puzzleInput = await fetchInput(${year}, ${day});
+  });
+
   describe("part 1", () => {
     it("should work with the sample", () => {
       const actual = part1(exampleInput);

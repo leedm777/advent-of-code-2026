@@ -1,8 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, beforeAll } from "vitest";
 import { part1, part2 } from "./day1601.ts";
-import { readInput } from "./aoc.ts";
+import { fetchInput } from "./aoc.ts";
 
-const puzzleInput = readInput("./inputs/day1601.txt");
 const exampleInputs: [[string], number][] = [
   [["R2, L3"], 5],
   [["R2, R2, R2"], 2],
@@ -10,6 +9,12 @@ const exampleInputs: [[string], number][] = [
 ];
 
 describe("day1", () => {
+  let puzzleInput: string[] = [];
+
+  beforeAll(async () => {
+    puzzleInput = await fetchInput(2016, 1);
+  });
+
   describe("part 1", () => {
     it.each(exampleInputs)(
       "should work with the sample %s",

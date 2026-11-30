@@ -1,6 +1,5 @@
 .cookies.txt
-inputs/*.txt
-inputs/*.html
+.session-cookie.txt
 
 # Logs
 logs
