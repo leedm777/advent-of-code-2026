@@ -14,6 +14,7 @@ if ! test -e .session-cookie.txt; then
 fi
 
 day=${1:-$(date +%d)}
+day=$((10#${day})) # strip leading zeros
 year=${2:-$(date +%Y)}
 
 if test ${year} -lt 100; then
@@ -23,7 +24,7 @@ fi
 year_day=$(( (year-2000) * 100 + day ))
 problem=./inputs/day${year_day}.html
 input=./inputs/day${year_day}.txt
-url=https://adventofcode.com/${year}/day/$((10#${day}))
+url=https://adventofcode.com/${year}/day/${day}
 session_cookie=$(cat .session-cookie.txt)
 
 # always fetch the puzzle text, since it updates for part 2
@@ -35,7 +36,7 @@ curl \
   "${url}"
 
 if test $? -ne 0; then
-  echo "${problem} failed to download" >&2
+  echo "${problem} failed to download puzzle" >&2
   exit 1
 fi
 
@@ -47,15 +48,14 @@ if ! test -e "${input}"; then
     "${url}"/input
 
   if test $? -ne 0; then
-    echo "${input} failed to download" >&2
+    echo "${input} failed to download input" >&2
     exit 1
   fi
 fi
 
-
 if test -e src/day"${year_day}".ts; then
-  echo "day${day}.ts already exists" >&2
-  exit 1
+  echo "day${year_day}.ts already exists" >&2
+  exit 0
 fi
 
 head "${input}"
@@ -106,7 +106,8 @@ describe("day${year_day}", () => {
       const actual = part2(exampleInput);
       expect(actual).toStrictEqual("TODO");
     });
-    it("should work with the puzzle input", () => {
+    // eslint-disable-next-line vitest/no-disabled-tests
+    it.skip("should work with the puzzle input", () => {
       const actual = part2(puzzleInput);
       expect(actual).toStrictEqual("TODO");
     });
