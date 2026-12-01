@@ -1,5 +1,6 @@
 import _ from "lodash";
 import crypto from "node:crypto";
+import { parseDecimalInt } from "./aoc.ts";
 
 function isPasswordChar(input: string, idx: number) {
   const hash = crypto.createHash("md5").update(`${input}${idx}`).digest("hex");
@@ -23,7 +24,27 @@ export function part1([input]: string[]) {
   return generatePassword(input, 0, 8);
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function part2(input: string[]) {
-  return "TODO";
+function generatePassword2(
+  input: string,
+  idx: number,
+  current: string[],
+): string[] {
+  if (_.every(current, (ch) => ch !== " ")) {
+    return current;
+  }
+  let hash = "";
+  while (!(
+    hash.startsWith("00000") && current[parseDecimalInt(hash[5])] === " "
+  )) {
+    hash = crypto.createHash("md5").update(`${input}${idx++}`).digest("hex");
+  }
+  return generatePassword2(
+    input,
+    idx,
+    current.with(parseDecimalInt(hash[5]), hash[6]),
+  );
+}
+
+export function part2([input]: string[]) {
+  return generatePassword2(input, 0, _.fill(Array(8), " ")).join("");
 }

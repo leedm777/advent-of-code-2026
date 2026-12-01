@@ -4,7 +4,7 @@ import { fetchInput } from "./aoc.ts";
 
 const exampleInput = ["abc"];
 
-describe("day1605", () => {
+describe("day1605", { timeout: 15_000 }, () => {
   let puzzleInput: string[] = [];
 
   beforeAll(async () => {
@@ -22,16 +22,14 @@ describe("day1605", () => {
     });
   });
 
-  // eslint-disable-next-line vitest/no-disabled-tests
-  describe.skip("part 2", () => {
+  describe("part 2", () => {
     it("should work with the sample", () => {
       const actual = part2(exampleInput);
-      expect(actual).toStrictEqual("TODO");
+      expect(actual).toStrictEqual("05ace8e3");
     });
-    // eslint-disable-next-line vitest/no-disabled-tests
-    it.skip("should work with the puzzle input", () => {
+    it("should work with the puzzle input", () => {
       const actual = part2(puzzleInput);
-      expect(actual).toStrictEqual("TODO");
+      expect(actual).toStrictEqual("8c35d1ab");
     });
   });
 });
