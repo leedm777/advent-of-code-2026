@@ -1,6 +1,6 @@
 import _ from "lodash";
 
-type Room = {
+export type Room = {
   name: string;
   sectorId: number;
   checksum: string;
@@ -34,7 +34,26 @@ export function part1(input: string[]) {
   return _(input).map(parseRoom).filter(isRealRoom).sumBy("sectorId");
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function decodeRoomName(room: Room): Room {
+  const decodedName = _(room.name)
+    .map((ch) => {
+      if (ch === "-") {
+        return " ";
+      }
+      const chCode = ch.charCodeAt(0) - "a".charCodeAt(0);
+      const decodedChCode = (chCode + room.sectorId) % 26;
+      return String.fromCharCode(decodedChCode + "a".charCodeAt(0));
+    })
+    .join("");
+  return {
+    ...room,
+    name: decodedName,
+  };
+}
 export function part2(input: string[]) {
-  return "TODO";
+  return _(input)
+    .map(parseRoom)
+    .filter(isRealRoom)
+    .map(decodeRoomName)
+    .find(({ name }) => name === "northpole object storage")?.sectorId;
 }

@@ -1,5 +1,12 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { isRealRoom, parseRoom, part1, part2 } from "./day1604.ts";
+import type { Room } from "./day1604.ts";
+import {
+  decodeRoomName,
+  isRealRoom,
+  parseRoom,
+  part1,
+  part2,
+} from "./day1604.ts";
 import { fetchInput } from "./aoc.ts";
 
 const exampleInput = [
@@ -37,15 +44,19 @@ describe("day1604", () => {
     });
   });
 
-  // eslint-disable-next-line vitest/no-disabled-tests
-  describe.skip("part 2", () => {
-    it("should work with the sample", () => {
-      const actual = part2(exampleInput);
-      expect(actual).toStrictEqual("TODO");
+  describe("part 2", () => {
+    it("decodeRoomName", () => {
+      const room: Room = {
+        name: "qzmt-zixmtkozy-ivhz",
+        sectorId: 343,
+        checksum: "dontcare",
+      };
+      const decodedName = decodeRoomName(room).name;
+      expect(decodedName).toStrictEqual("very encrypted name");
     });
     it("should work with the puzzle input", () => {
       const actual = part2(puzzleInput);
-      expect(actual).toStrictEqual("TODO");
+      expect(actual).toStrictEqual(482);
     });
   });
 });
