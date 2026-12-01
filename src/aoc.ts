@@ -63,6 +63,10 @@ export async function fetchInput(year: number, day: number) {
   }
 }
 
+export function parseDecimalInt(str: string): number {
+  return _.parseInt(str, 10);
+}
+
 export function mod(a: number, n: number) {
   let r = a % n;
   // signed zeros are a thing I guess
