@@ -44,15 +44,14 @@ describe("day2601", () => {
     });
   });
 
-  // eslint-disable-next-line vitest/no-disabled-tests
-  describe.skip("part 2", () => {
+  describe("part 2", () => {
     it("should work with the sample", () => {
       const actual = part2(exampleInput);
-      expect(actual).toStrictEqual("TODO");
+      expect(actual).toStrictEqual(193050);
     });
     it("should work with the puzzle input", () => {
       const actual = part2(puzzleInput);
-      expect(actual).toStrictEqual("TODO");
+      expect(actual).toStrictEqual(317759715);
     });
   });
 });
