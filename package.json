@@ -21,6 +21,8 @@
   },
   "main": "index.js",
   "scripts": {
+    "ncu": "npm-check-updates --format cooldown",
+    "ncu:update": "npm-check-updates --interactive",
     "start": "node src/main.ts",
     "test:watch": "vitest watch",
     "test": "vitest run",

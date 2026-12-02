@@ -4,47 +4,42 @@ import { parseDecimalInt } from "./aoc.ts";
 
 function isPasswordChar(input: string, idx: number) {
   const hash = crypto.createHash("md5").update(`${input}${idx}`).digest("hex");
-  return {
-    isPassword: hash.startsWith("00000"),
-    ch: hash[5],
-  };
+  return hash.startsWith("00000") ? hash[5] : null;
 }
 
-function generatePassword(input: string, idx: number, length: number): string {
-  if (length <= 0) return "";
-  let isPassword = false;
-  let ch = "";
-  while (!isPassword) {
-    ({ isPassword, ch } = isPasswordChar(input, idx++));
+function generatePassword(input: string): string {
+  const length = 8;
+  let idx = 0;
+  let res = "";
+  while (res.length < length) {
+    let ch: string | null = null;
+    while (ch === null) {
+      ch = isPasswordChar(input, idx++);
+    }
+    res = `${res}${ch}`;
   }
-  return `${ch}${generatePassword(input, idx, length - 1)}`;
+  return res;
 }
 
 export function part1([input]: string[]) {
-  return generatePassword(input, 0, 8);
+  return generatePassword(input);
 }
 
-function generatePassword2(
-  input: string,
-  idx: number,
-  current: string[],
-): string[] {
-  if (_.every(current, (ch) => ch !== " ")) {
-    return current;
+function generatePassword2(input: string): string[] {
+  let idx = 0;
+  const res = _.fill(Array(8), " ");
+  while (_.some(res, (ch) => ch === " ")) {
+    let hash = "";
+    while (!(
+      hash.startsWith("00000") && res[parseDecimalInt(hash[5])] === " "
+    )) {
+      hash = crypto.createHash("md5").update(`${input}${idx++}`).digest("hex");
+    }
+    res[parseDecimalInt(hash[5])] = hash[6];
   }
-  let hash = "";
-  while (!(
-    hash.startsWith("00000") && current[parseDecimalInt(hash[5])] === " "
-  )) {
-    hash = crypto.createHash("md5").update(`${input}${idx++}`).digest("hex");
-  }
-  return generatePassword2(
-    input,
-    idx,
-    current.with(parseDecimalInt(hash[5]), hash[6]),
-  );
+  return res;
 }
 
 export function part2([input]: string[]) {
-  return generatePassword2(input, 0, _.fill(Array(8), " ")).join("");
+  return generatePassword2(input).join("");
 }
