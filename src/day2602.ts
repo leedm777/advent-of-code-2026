@@ -23,7 +23,20 @@ export function part1([input]: string[]) {
   return pos;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function part2(input: string[]) {
-  return "TODO";
+export function part2([input]: string[]) {
+  let pos = 0;
+  const steps = _(input)
+    .map((ch) => distance[ch])
+    // sort 0 first, but everything else is in descending order
+    .orderBy((x) => (x === 0 ? Infinity : x), "desc")
+    .value();
+  for (const next of steps) {
+    const current = pos % 6;
+    if (next > current) {
+      pos += next - current;
+    } else {
+      pos += 6 - current + next;
+    }
+  }
+  return pos;
 }
