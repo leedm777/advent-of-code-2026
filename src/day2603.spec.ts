@@ -11,6 +11,49 @@ const examples: [string[], number][] = [
   [["#####", "#####", "#####", "#####", "#####"], 30],
 ];
 
+const examples2: [string[], number][] = [
+  [["#...#", ".....", ".....", ".....", "#...#"], 1],
+  [[".#...", "....#", ".....", "#....", "...#."], 1],
+  [["..#..", ".....", "#...#", ".....", "..#.."], 1],
+  [
+    [
+      "....#..",
+      ".......",
+      "#......",
+      ".......",
+      "......#",
+      ".......",
+      "..#....",
+    ],
+    1,
+  ],
+  [
+    [
+      "..#....",
+      "....#..",
+      ".#....#",
+      "...#...",
+      "#....#.",
+      "..#....",
+      "....#..",
+    ],
+    6,
+  ],
+  [["#.###", ".##.#", "##.##", ".#.#.", ".##.#"], 5],
+  [
+    [
+      "#######",
+      "#######",
+      "#######",
+      "#######",
+      "#######",
+      "#######",
+      "#######",
+    ],
+    196,
+  ],
+];
+
 describe("day2603", () => {
   let puzzleInput: string[] = [];
 
@@ -25,20 +68,21 @@ describe("day2603", () => {
     });
     it("should work with the puzzle input", () => {
       const actual = part1(puzzleInput);
-      expect(actual).toStrictEqual("TODO");
+      expect(actual).toStrictEqual(352);
     });
   });
 
-  // eslint-disable-next-line vitest/no-disabled-tests
-  describe.skip("part 2", () => {
-    it("should work with the sample", () => {
-      const actual = part2(examples[0][0]);
-      expect(actual).toStrictEqual("TODO");
-    });
-    // eslint-disable-next-line vitest/no-disabled-tests
-    it.skip("should work with the puzzle input", () => {
+  describe("part 2", () => {
+    it.each(examples2)(
+      "should work with %s -> %d",
+      (exampleInput, expected) => {
+        const actual = part2(exampleInput);
+        expect(actual).toStrictEqual(expected);
+      },
+    );
+    it("should work with the puzzle input", () => {
       const actual = part2(puzzleInput);
-      expect(actual).toStrictEqual("TODO");
+      expect(actual).toStrictEqual(1794);
     });
   });
 });

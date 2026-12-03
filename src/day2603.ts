@@ -25,7 +25,41 @@ export function part1(input: string[]) {
   return ctr;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function part2(input: string[]) {
-  return "TODO";
+  const height = input.length;
+  const width = input[0].length;
+
+  let ctr = 0;
+  const tracker: Record<string, boolean> = {};
+  for (let row = 0; row < height - 1; ++row) {
+    for (let col = 0; col < width - 1; ++col) {
+      const ch = input[row][col];
+      if (ch === "#") {
+        for (let drow = 0; drow + row < height; ++drow) {
+          for (let dcol = 0; dcol + col < width; ++dcol) {
+            if (drow === 0 && dcol === 0) continue;
+            if (
+              input[row + drow]?.[col + dcol] === "#" &&
+              input[row + drow + dcol]?.[col + dcol - drow] === "#" &&
+              input[row + dcol]?.[col - drow] === "#"
+            ) {
+              const coords = _.orderBy([
+                [row, col],
+                [row + drow, col + dcol],
+                [row + drow + dcol, col + dcol - drow],
+                [row + dcol, col - drow],
+              ]);
+              const s = JSON.stringify(coords);
+              if (tracker[s]) {
+                continue;
+              }
+              tracker[s] = true;
+              ++ctr;
+            }
+          }
+        }
+      }
+    }
+  }
+  return ctr;
 }
