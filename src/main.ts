@@ -38,7 +38,7 @@ async function main(argv: string[]) {
         const solver = await import(`./day${dayStr}.ts`);
         const puzzleInput = await fetchInput(year, day);
 
-        console.log(`Day ${day}:`);
+        console.log(`${year + 2000} Day ${day}:`);
 
         const begin1 = process.hrtime.bigint();
         const soln1 = solver.part1(puzzleInput);
