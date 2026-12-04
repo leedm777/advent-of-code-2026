@@ -38,7 +38,6 @@ export function part1(input: string[]) {
   return _(input).map(findMinInstructions).sum();
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function part2(input: string[]) {
-  return "TODO";
+  return findMinInstructions(input.join(""));
 }

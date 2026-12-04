@@ -24,7 +24,25 @@ const examples: [string[], number][] = [
 ];
 
 const examples2: [string[], number][] = [
-  // [[], 0],
+  [
+    [
+      "rro??",
+      "?g",
+      "?g???",
+      "??r?????",
+      "??g?",
+      "??",
+      "yy?v?o",
+      "???v",
+      "b?g??",
+      "?y??v?or",
+      "????r?o",
+      "??",
+      "?????",
+      "?r??v?r",
+    ],
+    16,
+  ],
 ];
 
 describe("day2604", () => {
@@ -45,8 +63,7 @@ describe("day2604", () => {
     });
   });
 
-  // eslint-disable-next-line vitest/no-disabled-tests
-  describe.skip("part 2", () => {
+  describe("part 2", () => {
     it.each(examples2)(
       "should work with %s -> %s",
       (exampleInput, expected) => {
@@ -54,10 +71,9 @@ describe("day2604", () => {
         expect(actual).toStrictEqual(expected);
       },
     );
-    // eslint-disable-next-line vitest/no-disabled-tests
-    it.skip("should work with the puzzle input", () => {
+    it("should work with the puzzle input", () => {
       const actual = part2(puzzleInput);
-      expect(actual).toStrictEqual("TODO");
+      expect(actual).toStrictEqual(1912);
     });
   });
 });
