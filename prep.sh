@@ -78,7 +78,12 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { part1, part2 } from "./day${year_day}.ts";
 import { fetchInput } from "./aoc.ts";
 
-const exampleInput = [
+const examples: [string[], number][] = [
+  // [[""], 0],
+];
+
+const examples2: [string[], number][] = [
+  // [[""], 0],
 ];
 
 describe("day${year_day}", () => {
@@ -89,9 +94,9 @@ describe("day${year_day}", () => {
   });
 
   describe("part 1", () => {
-    it("should work with the sample", () => {
+    it.each(examples)("should work with %s -> %s", (exampleInput, expected) => {
       const actual = part1(exampleInput);
-      expect(actual).toStrictEqual("TODO");
+      expect(actual).toStrictEqual(expected);
     });
     // eslint-disable-next-line vitest/no-disabled-tests
     it.skip("should work with the puzzle input", () => {
@@ -102,10 +107,13 @@ describe("day${year_day}", () => {
 
   // eslint-disable-next-line vitest/no-disabled-tests
   describe.skip("part 2", () => {
-    it("should work with the sample", () => {
-      const actual = part2(exampleInput);
-      expect(actual).toStrictEqual("TODO");
-    });
+    it.each(examples2)(
+      "should work with %s -> %s",
+      (exampleInput, expected) => {
+        const actual = part2(exampleInput);
+        expect(actual).toStrictEqual(expected);
+      },
+    );
     // eslint-disable-next-line vitest/no-disabled-tests
     it.skip("should work with the puzzle input", () => {
       const actual = part2(puzzleInput);
