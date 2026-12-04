@@ -12,12 +12,12 @@ describe("day1605", { timeout: 15_000 }, () => {
   });
 
   describe("part 1", () => {
-    it("should work with the sample", () => {
-      const actual = part1(exampleInput);
+    it("should work with the sample", async () => {
+      const actual = await part1(exampleInput);
       expect(actual).toStrictEqual("18f47a30");
     });
-    it("should work with the puzzle input", () => {
-      const actual = part1(puzzleInput);
+    it("should work with the puzzle input", async () => {
+      const actual = await part1(puzzleInput);
       expect(actual).toStrictEqual("c6697b55");
     });
   });

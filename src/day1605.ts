@@ -1,20 +1,32 @@
 import _ from "lodash";
 import crypto from "node:crypto";
 import { parseDecimalInt } from "./aoc.ts";
+import { md5Async } from "./md5-async.ts";
 
 function isPasswordChar(input: string, idx: number) {
   const hash = crypto.createHash("md5").update(`${input}${idx}`).digest("hex");
   return hash.startsWith("00000") ? hash[5] : null;
 }
 
-function generatePassword(input: string): string {
+async function isPasswordChar2(input: string, idx: number) {
+  const hash = await md5Async(`${input}${idx}`);
+  return hash.startsWith("00000") ? hash[5] : null;
+}
+
+async function generatePassword(input: string): Promise<string> {
   const length = 8;
   let idx = 0;
   let res = "";
+  const q: Promise<string | null>[] = [];
+  // preload the queue
+  for (; idx < 100; ++idx) {
+    q.push(isPasswordChar2(input, idx));
+  }
   while (res.length < length) {
-    let ch: string | null = null;
+    let ch: string | null | undefined = null;
     while (ch === null) {
-      ch = isPasswordChar(input, idx++);
+      ch = await q.shift();
+      q.push(isPasswordChar2(input, idx++));
     }
     res = `${res}${ch}`;
   }

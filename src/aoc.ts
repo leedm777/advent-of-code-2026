@@ -1,6 +1,43 @@
 import fs from "fs";
 import _ from "lodash";
 import assert from "node:assert";
+import { Worker } from "node:worker_threads";
+
+class WorkerPool<ArgType, RetType> {
+  private workers: Worker[] = [];
+  constructor(private url: URL) {}
+
+  work(a: ArgType): Promise<RetType> {
+    if (this.workers.length === 0) {
+      this.workers.push(new Worker(new URL(import.meta.url)));
+    }
+    const w = this.workers.pop();
+    if (!w) {
+      throw new Error("CANNOT HAPPEN"); // TODO: impossible; can we avoid this?
+    }
+    return new Promise((resolve, reject) => {
+      const errorListener = (err: Error) => {
+        reject(err);
+      };
+
+      const exitListener = (code: number) => {
+        reject(new Error(`Worker exited with code: ${code}`));
+      };
+
+      w.once("error", errorListener);
+      w.once("exit", exitListener);
+
+      w.once("message", (res: RetType) => {
+        w.removeListener("error", errorListener);
+        w.removeListener("exit", exitListener);
+        resolve(res);
+        this.workers.push(w);
+      });
+
+      w.postMessage(a);
+    });
+  }
+}
 
 export interface ErrorWithCode {
   code: string;
