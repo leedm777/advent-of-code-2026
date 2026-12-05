@@ -7,7 +7,7 @@ const examples: [string[], number][] = [
 ];
 
 const examples2: [string[], number][] = [
-  // [[""], 0],
+  [["[9] [*9] [/2] [1->9] [oct] [bksp]"], 35332647],
 ];
 
 describe("day2605", () => {
@@ -25,8 +25,7 @@ describe("day2605", () => {
     });
   });
 
-  // eslint-disable-next-line vitest/no-disabled-tests
-  describe.skip("part 2", () => {
+  describe("part 2", () => {
     it.each(examples2)(
       "should work with %s -> %s",
       (exampleInput, expected) => {
@@ -34,11 +33,10 @@ describe("day2605", () => {
         expect(actual).toStrictEqual(expected);
       },
     );
-    // eslint-disable-next-line vitest/no-disabled-tests
-    it.skip("should work with the puzzle input", async () => {
+    it("should work with the puzzle input", async () => {
       const puzzleInput = await fetchInput(2026, 5);
       const actual = part2(puzzleInput);
-      expect(actual).toStrictEqual("TODO");
+      expect(actual).toStrictEqual(37933554);
     });
   });
 });
