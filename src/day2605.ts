@@ -63,7 +63,26 @@ export function part1([input]: string[]) {
   return _.sum([...seen]);
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function part2(input: string[]) {
-  return "TODO";
+  const buttons = _(input).split(" ").map(parseLine).value();
+  const seen = new Set<number>([0]);
+  const pressed = new Set<number>();
+  while (true) {
+    const todo = seen.difference(pressed);
+    if (todo.size === 0) {
+      break;
+    }
+    // console.error(`TODO: ${todo.size} (${times + 1})`);
+    for (const v of todo) {
+      pressed.add(v);
+      for (const b of buttons) {
+        const n = b.op(v);
+        if (n < 10000) {
+          // console.error(`${v} [${b.label}] => ${n}`);
+          seen.add(n);
+        }
+      }
+    }
+  }
+  return _.sum([...seen]);
 }
