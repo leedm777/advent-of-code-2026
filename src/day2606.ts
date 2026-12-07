@@ -47,7 +47,34 @@ export function part1(input: string[]) {
   return furthestNode;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function part2(input: string[]) {
-  return "TODO";
+export function part2(
+  input: string[],
+  { known, target }: { known: [number, number][]; target: number } = {
+    known: [
+      [47, 30],
+      [29, 59],
+      [56, 35],
+    ],
+    target: 2026,
+  },
+) {
+  const connetions = _.map(input, parseLine);
+  const map: number[][] = [];
+  for (const [from, tos] of connetions) {
+    for (const to of tos) {
+      map[from] = map[from] ?? [];
+      map[from].push(to);
+
+      map[to] = map[to] ?? [];
+      map[to].push(from);
+    }
+  }
+  const edgeLength = Math.sqrt(Object.keys(map).length);
+  const grid: number[][] = [];
+  const corner = _.findIndex(map, (v) => v?.length === 2);
+  _.set(grid, [0, 0], corner);
+  for (let row = 0; row < edgeLength; ++row) {
+    for (let col = 1; col < edgeLength; ++col) {}
+  }
+  return grid;
 }

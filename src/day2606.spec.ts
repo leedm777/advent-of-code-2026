@@ -6,9 +6,7 @@ const examples: [string[], number][] = [
   [["7-8", "6-9,8", "1-4,6", "5-7,6,2", "9-2,4", "3-1", "8-3"], 6],
 ];
 
-const examples2: [string[], number][] = [
-  // [[""], 0],
-];
+const examples2: [string[], string][] = [[examples[0][0], "12,22"]];
 
 describe("day2606", () => {
   let puzzleInput: string[] = [];
@@ -28,12 +26,18 @@ describe("day2606", () => {
     });
   });
 
-  // eslint-disable-next-line vitest/no-disabled-tests
-  describe.skip("part 2", () => {
+  describe("part 2", () => {
     it.each(examples2)(
       "should work with %s -> %s",
       (exampleInput, expected) => {
-        const actual = part2(exampleInput);
+        const actual = part2(exampleInput, {
+          known: [
+            [11, 20],
+            [10, 22],
+            [12, 20],
+          ],
+          target: 7,
+        });
         expect(actual).toStrictEqual(expected);
       },
     );
