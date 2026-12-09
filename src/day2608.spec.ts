@@ -6,9 +6,7 @@ const examples: [string[], string][] = [
   [["Seed: abcde", "Password start: 60", "Password length: 8"], "dceacbed"],
 ];
 
-const examples2: [string[], number][] = [
-  // [[""], 0],
-];
+const examples2: [string[], string][] = [[examples[0][0], "edebcaac"]];
 
 describe("day2608", () => {
   let puzzleInput: string[] = [];
@@ -28,8 +26,7 @@ describe("day2608", () => {
     });
   });
 
-  // eslint-disable-next-line vitest/no-disabled-tests
-  describe.skip("part 2", () => {
+  describe("part 2", () => {
     it.each(examples2)(
       "should work with %s -> %s",
       (exampleInput, expected) => {

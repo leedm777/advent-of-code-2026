@@ -46,7 +46,8 @@ export function part1(input: string[]) {
   return text.substring(params.start - 1, params.start - 1 + params.length);
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function part2(input: string[]) {
+  const params = parseInput(input);
+  params.start += 100000000000000;
   return "TODO";
 }
