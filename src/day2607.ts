@@ -73,7 +73,7 @@ export function part1(input: string[]) {
   return instructions["SHOVEL"].where(instructions).join(",");
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function part2(input: string[]) {
-  return "TODO";
+  const instructions = _(input).map(parseLine).keyBy("id").value();
+  return instructions["X"].where(instructions).join(",");
 }
