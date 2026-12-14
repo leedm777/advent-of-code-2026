@@ -72,7 +72,7 @@ const exampleRooms = [
 
 const examples: [string[], number, number][] = [
   [exampleRooms, 1, 40],
-  // [exampleRooms, 8, 19472200],
+  [exampleRooms, 8, 19472200],
 ];
 
 const examples2: [string[], number][] = [

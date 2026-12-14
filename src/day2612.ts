@@ -1,5 +1,6 @@
 import _ from "lodash";
 import assert from "node:assert";
+import { findPath, type Graph } from "./aoc.ts";
 
 type Room = {
   name: string;
@@ -11,7 +12,7 @@ type Rooms = Record<string, Room>;
 
 export const Wall = "#";
 const Space = ".";
-export const TheNothing = " ";
+export const TheNothing = "X";
 
 function parseRoom(str: string): Room {
   const [nameLine, recursive, mundane] = str.split("\n\n");
@@ -63,15 +64,35 @@ export function parseRooms(input: string[]) {
 
 export function part1(input: string[], recursion: number = 9) {
   const rooms: Rooms = parseRooms(input);
-  let str = "";
-  for (let rowNum = 0; rowNum < 25; ++rowNum) {
-    for (let colNum = 0; colNum < 25; ++colNum) {
-      str += getCell(rooms, "T", rowNum, colNum, 1);
-    }
-    str += "\n";
-  }
-  console.log(str);
-  return str;
+  const width = Math.pow(rooms["T"].mundane.length, recursion + 1);
+  const g: Graph<number[]> = {
+    start: [NaN, NaN],
+    isGoal: ([_rowNum, colNum]: number[]) => colNum === width - 1,
+    h: ([_rowNum, colNum]: number[]) => width - colNum,
+    getNeighbors: ([rowNum, colNum]: number[]) => {
+      if (_.isNaN(rowNum) && _.isNaN(colNum)) {
+        return _.range(0, width)
+          .map((rowNum) => [rowNum, 0])
+          .filter(([r, c]) => getCell(rooms, "T", r, c, recursion) === Space);
+      }
+      const candidates = [
+        [rowNum - 1, colNum],
+        [rowNum + 1, colNum],
+        [rowNum, colNum - 1],
+        [rowNum, colNum + 1],
+      ];
+      return _.filter(
+        candidates,
+        ([r, c]) => getCell(rooms, "T", r, c, recursion) === Space,
+      );
+    },
+    getNeighborDistance: () => 1,
+    keyify: (node: number[]) => JSON.stringify(node),
+  };
+  const path = findPath(g);
+  assert.ok(path);
+  console.log(JSON.stringify(path, null, 2));
+  return path.length - 2;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
