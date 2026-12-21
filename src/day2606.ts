@@ -167,6 +167,31 @@ function solveMiddle(grid: Grid, map: number[][], edgeLength: number) {
   }
 }
 
+function delta(p1: [number, number], p2: [number, number]): [number, number] {
+  return [p1[0] - p2[0], p1[1] - p2[1]];
+}
+
+function findInGrid(grid: Grid, val: number): [number, number] {
+  for (let rowNum = 0; rowNum < grid.length; ++rowNum) {
+    for (let colNum = 0; colNum < grid[rowNum].length; ++colNum) {
+      if (grid[rowNum][colNum] === val) {
+        return [rowNum, colNum];
+      }
+    }
+  }
+  throw new Error(`Trouble finding ${val} in grid`);
+}
+
+function buildGrid(map: number[][]) {
+  const edgeLength = Math.sqrt(Object.keys(map).length);
+  const grid: Grid = [];
+  solveTopRow(grid, map, edgeLength);
+  solveSides(grid, map, edgeLength);
+  solveBottomRow(grid, map, edgeLength);
+  solveMiddle(grid, map, edgeLength);
+  return grid;
+}
+
 export function part2(
   input: string[],
   { known, target }: { known: [number, number][]; target: number } = {
@@ -179,15 +204,53 @@ export function part2(
   },
 ) {
   const map = buildMap(input);
-  const edgeLength = Math.sqrt(Object.keys(map).length);
-  const grid: Grid = [];
-  solveTopRow(grid, map, edgeLength);
-  solveSides(grid, map, edgeLength);
-  solveBottomRow(grid, map, edgeLength);
-  solveMiddle(grid, map, edgeLength);
-  // for (let rowNum = 1; rowNum < edgeLenth - 1; ++rowNum) {
-  //   grid = solveMiddleRow(grid, map, rowNum);
-  // }
-  // let grid = solveBottomRow(grid, map, edgeLength);
-  return grid;
+  const grid = buildGrid(map);
+  const rotate = ([rowNum, colNum]: [number, number]): [number, number] => [
+    colNum,
+    grid.length - rowNum - 1,
+  ];
+  const flip = ([rowNum, colNum]: [number, number]): [number, number] => [
+    grid.length - rowNum - 1,
+    colNum,
+  ];
+  const fns: ((a: [number, number]) => [number, number])[] = [
+    _.identity,
+    rotate,
+    _.flow([rotate, rotate]),
+    _.flow([rotate, rotate, rotate]),
+    _.flow([flip]),
+    _.flow([flip, rotate]),
+    _.flow([flip, rotate]),
+    _.flow([flip, rotate, rotate, rotate]),
+  ];
+
+  const p1 = findInGrid(grid, 1);
+  const p2 = findInGrid(grid, 2);
+  const p3 = findInGrid(grid, 3);
+
+  const known1to2 = delta(known[0], known[1]);
+  const known2to3 = delta(known[1], known[2]);
+  const known1to3 = delta(known[0], known[2]);
+
+  const xform = _.find(fns, (fn) => {
+    const d1to2 = delta(fn(p1), fn(p2));
+    const d2to3 = delta(fn(p2), fn(p3));
+    const d1to3 = delta(fn(p1), fn(p3));
+
+    return (
+      _.isEqual(d1to2, known1to2) &&
+      _.isEqual(d2to3, known2to3) &&
+      _.isEqual(d1to3, known1to3)
+    );
+  });
+
+  if (!xform) {
+    throw new Error("No transform found");
+  }
+
+  const offset = delta(known[0], xform(p1));
+
+  const t = _.zip(offset, xform(findInGrid(grid, target))).map(_.sum);
+
+  return `${t[0]},${t[1]}`;
 }

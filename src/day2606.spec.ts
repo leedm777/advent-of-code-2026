@@ -41,8 +41,7 @@ describe("day2606", () => {
         expect(actual).toStrictEqual(expected);
       },
     );
-    // eslint-disable-next-line vitest/no-disabled-tests
-    it.skip("should work with the puzzle input", () => {
+    it("should work with the puzzle input", () => {
       const actual = part2(puzzleInput);
       expect(actual).toStrictEqual("TODO");
     });
