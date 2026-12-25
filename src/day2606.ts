@@ -87,17 +87,16 @@ function findSingleNeighbors(
   }
   const [rowNum, colNum] = loc;
 
-  return _([
-    [rowNum - 1, colNum],
-    [rowNum + 1, colNum],
-    [rowNum, colNum - 1],
-    [rowNum, colNum + 1],
-  ] as [number, number][])
-    .filter((trialLoc: [number, number]) => {
-      return isUnoccupied(knownLocations, trialLoc);
-    })
-    .map((trialLoc) => knownLocations.set(id, trialLoc))
-    .value();
+  return tryToPlace(
+    knownLocations,
+    [
+      [rowNum - 1, colNum],
+      [rowNum + 1, colNum],
+      [rowNum, colNum - 1],
+      [rowNum, colNum + 1],
+    ],
+    id,
+  );
 }
 
 function distance(
@@ -105,6 +104,19 @@ function distance(
   loc2: readonly [number, number],
 ): [number, number] {
   return [Math.abs(loc1[0] - loc2[0]), Math.abs(loc1[1] - loc2[1])];
+}
+
+function tryToPlace(
+  knownLocations: IdToLocation,
+  locs: readonly [number, number][],
+  id: number,
+): IdToLocation[] {
+  return _(locs)
+    .filter((trialLoc: [number, number]) => {
+      return isUnoccupied(knownLocations, trialLoc);
+    })
+    .map((trialLoc) => knownLocations.set(id, trialLoc))
+    .value();
 }
 
 function findDoubleNeighbors(
@@ -120,29 +132,18 @@ function findDoubleNeighbors(
 
   const [dRow, dCol] = distance(loc1, loc2);
   if (dRow === 1 && dCol === 1) {
-    return _([
-      [loc1[0], loc2[1]],
-      [loc2[0], loc1[1]],
-    ] as [number, number][])
-      .filter((trialLoc: [number, number]) => {
-        return isUnoccupied(knownLocations, trialLoc);
-      })
-      .map((trialLoc) => knownLocations.set(id, trialLoc))
-      .value();
+    return tryToPlace(
+      knownLocations,
+      [
+        [loc1[0], loc2[1]],
+        [loc2[0], loc1[1]],
+      ],
+      id,
+    );
   } else if (dRow === 0 && dCol === 2) {
-    return _([[loc1[0], (loc1[1] + loc2[1]) / 2]] as [number, number][])
-      .filter((trialLoc: [number, number]) => {
-        return isUnoccupied(knownLocations, trialLoc);
-      })
-      .map((trialLoc) => knownLocations.set(id, trialLoc))
-      .value();
+    return tryToPlace(knownLocations, [[loc1[0], (loc1[1] + loc2[1]) / 2]], id);
   } else if (dRow === 2 && dCol === 0) {
-    return _([[(loc1[0] + loc2[0]) / 2, loc1[1]]] as [number, number][])
-      .filter((trialLoc: [number, number]) => {
-        return isUnoccupied(knownLocations, trialLoc);
-      })
-      .map((trialLoc) => knownLocations.set(id, trialLoc))
-      .value();
+    return tryToPlace(knownLocations, [[(loc1[0] + loc2[0]) / 2, loc1[1]]], id);
   } else {
     // Two square are not in the correct position, no viable placement
     return [];

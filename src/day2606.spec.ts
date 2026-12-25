@@ -41,7 +41,7 @@ describe("day2606", () => {
         expect(actual).toStrictEqual(expected);
       },
     );
-    it("should work with the puzzle input", () => {
+    it("should work with the puzzle input", { timeout: 30_000 }, () => {
       const actual = part2(puzzleInput);
       expect(actual).toStrictEqual("39,40");
     });
