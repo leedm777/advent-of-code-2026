@@ -43,7 +43,7 @@ describe("day2606", () => {
     );
     it("should work with the puzzle input", () => {
       const actual = part2(puzzleInput);
-      expect(actual).toStrictEqual("TODO");
+      expect(actual).toStrictEqual("39,40");
     });
   });
 });
